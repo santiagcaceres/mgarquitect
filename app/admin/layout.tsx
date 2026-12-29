@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import { AdminSidebar } from "@/components/admin/sidebar"
 import { Toaster } from "@/components/ui/sonner"
+import { checkAdminSession } from "@/lib/admin-client"
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
@@ -17,12 +18,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       return
     }
 
-    const auth = sessionStorage.getItem("mg-admin-authenticated")
-    if (!auth) {
-      router.push("/admin/login")
-    } else {
-      setIsAuthenticated(true)
-    }
+    checkAdminSession().then((authenticated) => {
+      if (!authenticated) {
+        setIsAuthenticated(null)
+        router.push("/admin/login")
+      } else {
+        setIsAuthenticated(true)
+      }
+    })
   }, [router, pathname])
 
   if (isAuthenticated === null) {

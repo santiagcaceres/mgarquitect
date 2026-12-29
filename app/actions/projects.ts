@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { supabaseAdmin } from "@/lib/supabase"
+import { isAdmin } from "@/lib/admin-auth"
 
 // Función para subir imagen a Supabase Storage
 async function uploadImage(file: File, projectId: string): Promise<string> {
@@ -32,6 +33,8 @@ async function uploadImage(file: File, projectId: string): Promise<string> {
 
 // Crear o actualizar proyecto
 export async function createOrUpdateProject(formData: FormData) {
+  if (!(await isAdmin())) return { error: "Tu sesión venció. Inicia sesión de nuevo." }
+
   console.log("🚀 Iniciando createOrUpdateProject...")
 
   if (!supabaseAdmin) {
@@ -223,6 +226,8 @@ export async function createOrUpdateProject(formData: FormData) {
 
 // Eliminar proyecto
 export async function deleteProject(projectId: string) {
+  if (!(await isAdmin())) return { error: "Tu sesión venció. Inicia sesión de nuevo." }
+
   console.log("🗑️ Iniciando eliminación de proyecto:", projectId)
 
   if (!supabaseAdmin) {

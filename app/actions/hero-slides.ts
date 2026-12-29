@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { supabaseAdmin } from "@/lib/supabase"
+import { isAdmin } from "@/lib/admin-auth"
 
 // Función para subir imagen de slide a Supabase Storage
 async function uploadSlideImage(file: File): Promise<string> {
@@ -32,6 +33,8 @@ async function uploadSlideImage(file: File): Promise<string> {
 
 // Actualizar slides del banner
 export async function updateHeroSlides(formData: FormData) {
+  if (!(await isAdmin())) return { error: "Tu sesión venció. Inicia sesión de nuevo." }
+
   console.log("🚀 Iniciando updateHeroSlides...")
 
   if (!supabaseAdmin) {

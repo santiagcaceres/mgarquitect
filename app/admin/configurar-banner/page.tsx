@@ -56,13 +56,7 @@ export default function ConfigurarBannerPage() {
   const [isSaving, setIsSaving] = useState(false)
 
   useEffect(() => {
-    // Verificar autenticación
-    const isAuthenticated = sessionStorage.getItem("mg-admin-authenticated")
-    if (!isAuthenticated) {
-      router.push("/admin")
-      return
-    }
-
+    // La sesión ya la comprueba app/admin/layout.tsx
     // Cargar configuración guardada
     try {
       const savedHeroSettings = localStorage.getItem("mg-arquitectura-hero")

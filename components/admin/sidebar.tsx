@@ -6,6 +6,7 @@ import { Home, Briefcase, Settings, LogOut, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { useState } from "react"
+import { logoutAdmin } from "@/lib/admin-client"
 
 const navItems = [
   { href: "/admin/dashboard", icon: Home, label: "Dashboard" },
@@ -18,8 +19,8 @@ export function AdminSidebar() {
   const router = useRouter()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
-  const handleLogout = () => {
-    sessionStorage.removeItem("mg-admin-authenticated")
+  const handleLogout = async () => {
+    await logoutAdmin()
     router.push("/admin/login")
   }
 

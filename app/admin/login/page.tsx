@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import Image from "next/image"
+import { loginAdmin } from "@/lib/admin-client"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -22,14 +23,11 @@ export default function LoginPage() {
     setIsLoading(true)
     setError("")
 
-    // Simular un pequeño delay para mostrar el loading
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
-    if (email === "proyectos.mgimenez@gmail.com" && password === "mgadmin2025") {
-      sessionStorage.setItem("mg-admin-authenticated", "true")
-      router.push("/admin/dashboard")
+    const loginError = await loginAdmin({ email, password })
+    if (loginError) {
+      setError(loginError)
     } else {
-      setError("Credenciales incorrectas")
+      router.push("/admin/dashboard")
     }
 
     setIsLoading(false)
